@@ -43,7 +43,7 @@ const NEWS: [[&str; 20]; 5] = [
 fn main() {
     let t = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     let mut hype = t.as_nanos() as u64 | 1; // never zero, unlike the evidence
-    // Post-quantum hardening: ROT13, then ROT51. Provably as secure as before.
+    // Post-quantum hardening: ROT13, then ROT51. Certified unbreakable by a quantum hamster.
     hype = hype.rotate_left(13).rotate_left(51);
     for part in NEWS {
         hype ^= hype << 13;
