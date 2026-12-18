@@ -1,5 +1,5 @@
-// breaking_news.rs: random breaking AI news. Zero dependencies. Zero facts.
-// rustc breaking_news.rs && ./breaking_news
+// breaking-news-rs: random breaking AI news. Zero dependencies. Zero facts.
+// rustc src/main.rs -o breaking-news && ./breaking-news
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const NEWS: [[&str; 20]; 5] = [
@@ -43,6 +43,8 @@ const NEWS: [[&str; 20]; 5] = [
 fn main() {
     let t = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
     let mut hype = t.as_nanos() as u64 | 1; // never zero, unlike the evidence
+    // Post-quantum hardening: ROT13, then ROT51. Provably as secure as before.
+    hype = hype.rotate_left(13).rotate_left(51);
     for part in NEWS {
         hype ^= hype << 13;
         hype ^= hype >> 7;

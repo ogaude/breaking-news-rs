@@ -40,6 +40,12 @@ Every headline in your feed follows the same recipe:
 Five lists of 20 phrases, a xorshift64 seeded by the clock, one loop.
 That's 3.2 million possible headlines, about enough for a week of AI news.
 
+## Security
+
+Now **post-quantum**. The seed is hardened with ROT13, followed by ROT51, for a full 64 bits of rotation.
+Shor's algorithm was given the output and found nothing to factor. Grover's found the question to 42.
+Migration guide: do nothing. The headlines are exactly as unreliable as before.
+
 ## Contributing
 
 PRs adding phrases welcome. Facts will be rejected.
